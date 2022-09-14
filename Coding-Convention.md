@@ -4,19 +4,19 @@
 - 코드를 작성할 때 4 칸 들여쓰기를 하세요.
 - 여러 원소를 나열할 때 후행 쉼표는 ], ), } 와 같이 컨테이너를 닫는 토큰이 마지막 원소와 같은 줄에 있지 않을 때만 권장됩니다.
 
-<br>
-<br>
+<br/>
+
 ### 세미콜론
 * 세미콜론을 이용해서 문장을 끝내거나 한 줄에 2개의 구문을 작성하지 마세요.
 
-###
+<br/>
+
 ### 명명규칙
 - 함수나 변수명, 파일명, 패키지명은 기본적으로 lower_snake_case 를 사용합니다. 
 - 예외적으로 클래스명은 CapCamel 을 사용하며, 클래스/글로벌 상수는 CAP_WITH_UNDER을 사용합니다. (아래 표 참조)
 
 ![image](https://user-images.githubusercontent.com/51030319/190066727-259c78ff-aa77-49cb-8754-57e60b5267b8.png)
 
-<br>
 <br>
 
 ### import 규칙
@@ -33,7 +33,6 @@ from typing import Mapping, Sequence
 // 부적절한 예
 import os, sys
 ```
-<br>
 <br>
 
 ### 코드 길이
@@ -73,12 +72,14 @@ x = ('This will build a very long long '
 # http://www.example.com/us/developer/documentation/api/content/\
 # v2.0/csv_file_name_extension_full_specification.html
 ```
+<br/>
 
-### 괄호 이용 요령
+### 괄호 이용
 * 괄호를 적게 사용하세요.
 * 필요하지는 않지만 튜플의 양쪽에 괄호를 사용하는 경우는 무방합니다.
 * 하지만 묵시적 문장연장이나 튜플을 나타내기 위한 상황을 제외하고 리턴문이나 조건문에는 사용하지 마세요.
-'''
+
+```
 //올바른 예
 if foo:
     bar()
@@ -97,13 +98,14 @@ for (x, y) in dict.items(): ...
 
 //부적절한 예
 if (x):
-    bar()
+    bar()## 
 if not(x):
     bar()
 return (foo)
-'''
+```
+</br>
 
-### map(), filter(), lambda 문의 사용
+### map(), filter(), lambda 문
 * 리스트와 딕셔너리, comprehesion, 제네레이터 표현식을 표현함에 있어서 복잡하지 않은 상황에서 사용하세요.
 * 람다 함수의 경우, 한 줄 작성에 사용하세요.
 
