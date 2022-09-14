@@ -48,10 +48,26 @@ Chatbot은 우선, 사용자로부터 받은 text의 상황과 의미에 대한 
 - 일상 대화라면 일상 대화 생성 페이즈로, 상담 대화라면 상담 대화 시나리오 페이즈로 넘어갑니다.
 
 ### Main method & valiable
-- run : 
-- get_results
-- manage_dailogbuffer
-- dialog_buffer
+- dialog_buffer : 사용자로부터 입력되는 텍스트 문장들을 저장하는 buffer
+- manage_dailogbuffer : dialog_buffer의 size를 관리하고, 주제 분석 여부 결정
+- get_results : 감정, 주제 정보를 예측하고, 정보들을 바탕으로 대화 타입을 분류
+
+### Algorithm
+- 대화 정보 분석
+  - 감정 분류 모델에 입력된 텍스트로 감정 레이블 예측 및 분류
+  - dialog_buffer에 텍스트 push
+  - manage_dailogbuffer method를 통해 dialog_buffer의 size가 3미만이면 False를, 3이면 True를, 3초과이면 size가 3이 될 때까지 데이터 drop 후 True를 반환
+  - manage_dailogbuffer 반환 값이 False면 주제 없음으로 분류
+  - manage_dailogbuffer 반환 값이 True면 dialog_buffer를 주제 분석 모델에 입력하여 주제 레이블 예측 및 분류
+- 주제 분류
+  - 감정 분류, 주제 분석 완료 시 재예측 여부 확인
+  - 감정 정보가 중립 및 긍정이거나, 주제 레이블 예측 확률이 99% 이상이면 재예측 하지 않고, 초기에 예측된 주제 정보를 그대로 반환
+  - 감정 정보가 부정이고, 주제 레이블 예측 확률이 99% 미만이면 상담 시나리오 관련 주제의 확률벡터만 고려하여 주제 재예측하여 반환
+- 타입 분류
+  - 감정 정보가 부정이고, 주제 정보가 상담 시나리오 관련 주제이면 상담 대화로 분류
+  - 감정 정보가 중립 및 긍정이고, 주제 정보가 일상 대화 관련 주제이면 일상 대화로 분류
+
+## 2. 대화 
 
 ### 
 ### 
