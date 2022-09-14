@@ -78,8 +78,8 @@ x = ('This will build a very long long '
 * 괄호를 적게 사용하세요.
 * 필요하지는 않지만 튜플의 양쪽에 괄호를 사용하는 경우는 무방합니다.
 * 하지만 묵시적 문장연장이나 튜플을 나타내기 위한 상황을 제외하고 리턴문이나 조건문에는 사용하지 마세요.
-"""
-#올바른 예
+'''
+//올바른 예
 if foo:
     bar()
 while x:
@@ -95,13 +95,13 @@ return spam, beans
 return (spam, beans)
 for (x, y) in dict.items(): ...
 
-#부적절한 예
+//부적절한 예
 if (x):
     bar()
 if not(x):
     bar()
 return (foo)
-"""
+'''
 
 ### map(), filter(), lambda 문의 사용
 * 리스트와 딕셔너리, comprehesion, 제네레이터 표현식을 표현함에 있어서 복잡하지 않은 상황에서 사용하세요.
