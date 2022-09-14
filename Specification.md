@@ -1,8 +1,35 @@
-# Ⅰ. AI 대화 분석 모델
+# Ⅰ. Model Introduction
+AI chatbot은 다음의 두 가지 대화 서비스를 지원합니다.
+- 일상 대화 시퀸스
+- 상담 시나리오 시퀸스  
+
+일상 대화란 서비스 사용자가 chatbot과 심리적 불안 상태가 아닌 평상시의 텍스트를 주고 받는 것을 의미합니다.  
+chatbot은 여러가지 주제로 입력되는 일상 대화에 대해 학습된 대로 적절한 답변을 도출합니다.  
+상담 시나리오는 사용자가 심리적 불안 상태에서 불안 요소의 텍스트를 발화 했을 때 작동합니다.  
+사용자에게 어떠한 시나리오를 제공하는 것이 적절한지 chatbot이 판단하여 심리 상담을 진행하는 기능을 수행합니다.
+
+chatbot은 위의 서비스를 제공하기 위해 사용자의 텍스트를 분석하고, 데이터 예측 및 분류가 이루어 집니다.
+
 AI 대화 분석 모델은 감정 분석 모델, 주제 분류 모델 총 2개로 이루어져 있습니다..
 
-## 1. Emotion_Classifier
-- 감정 분석 모델입니다.
+# Ⅱ. Feature configuration
+
+기능 flow는 대화 분석, 대화 분류, 대화 생성으로 나눌 수 있습니다.
+
+## 1. 대화 분석
+### Definition
+Chatbot은 우선, 사용자로부터 받은 text의 상황과 의미에 대한 분석을 수행합니다. 우리는 분석에 대한 지표를 대화에 담긴 감정과 주제로 정의하였고, 입력 text 데이터는 사전 학습된 AI model들에 의해 지정된 레이블로 분류됩니다.
+
+### Main method & valiable
+
+- EmotionClassificationBertModel : 감정 분류에 대해 사전 학습된 model instance
+- TopicBertModel : 주제 분석에 대해 사전 학습된 model instance
+- make_datasets_for_prediction : BERT model input 형식에 맞게 텍스트를 인코딩
+- emo_predict : 텍스트에 적절한 감정 레이블 예측 및 확률 벡터 디코딩
+- Topic_predict : 텍스트에 적절한 주제 레이블 예측 및 확률 벡터 디코딩
+- emotion_mapping_by_index : 감정 레이블 dictionary
+- Topics_mapping_by_index : 주제 레이블 dictionary
+
 ### Algorithm
  - BERT : 
 ### 
