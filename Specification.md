@@ -3,7 +3,8 @@ AI 대화 분석 모델은 감정 분석 모델, 주제 분류 모델 총 2개�
 
 ## 1. Emotion_Classifier
 - 감정 분석 모델입니다.
-### 
+### Algorithm
+ - BERT : 
 ### 
 ### 
 
