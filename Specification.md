@@ -31,7 +31,28 @@ Chatbot은 우선, 사용자로부터 받은 text의 상황과 의미에 대한 
 - Topics_mapping_by_index : 주제 레이블 dictionary
 
 ### Algorithm
- - BERT : 
+- 데이터 인코딩
+  - 문장을 subword 단위로 tokenizing 한 후, 정수 인코딩을 진행
+  - token들의 길이 만큼의 position embedding
+  - BERT 입력 개수에 대해 segment embedding
+  - 세 인코딩 데이터를 하나의 tensor로 구성
+- fine-tuning
+  - TFBertModel layer와 classifier layer를 쌓아 Model 제작
+- 예측
+  - 인코딩한 데이터를 모델에 입력
+  - 모델의 결과값인 확률 벡터 중 최대 값을 가리키는 요소를 추출 후, label dictionary로 label 반환
+
+## 2. 대화 분류
+### Definition
+- 분류된 대화 정보들로 사용자가 입력한 텍스트의 대화 타입을 분류해 냅니다.  
+- 일상 대화라면 일상 대화 생성 페이즈로, 상담 대화라면 상담 대화 시나리오 페이즈로 넘어갑니다.
+
+### Main method & valiable
+- run : 
+- get_results
+- manage_dailogbuffer
+- dialog_buffer
+
 ### 
 ### 
 
