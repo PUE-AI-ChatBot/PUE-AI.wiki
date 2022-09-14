@@ -14,11 +14,12 @@ AI 대화 분석 모델은 감정 분석 모델, 주제 분류 모델 총 2개�
 
 # Ⅱ. Feature configuration
 
-기능 flow는 대화 분석, 대화 분류, 대화 생성으로 나눌 수 있습니다.
+기능 flow는 대화 분석, 대화 분류, 대화 생성 및 대화 데이터 구성으로 나눌 수 있습니다.
 
 ## 1. 대화 분석
 ### Definition
-Chatbot은 우선, 사용자로부터 받은 text의 상황과 의미에 대한 분석을 수행합니다. 우리는 분석에 대한 지표를 대화에 담긴 감정과 주제로 정의하였고, 입력 text 데이터는 사전 학습된 AI model들에 의해 지정된 레이블로 분류됩니다.
+- Chatbot은 우선, 사용자로부터 받은 text의 상황과 의미에 대한 분석을 수행합니다. 
+- 우리는 분석에 대한 지표를 대화에 담긴 감정과 주제로 정의하였고, 입력 text 데이터는 사전 학습된 AI model들에 의해 지정된 레이블로 분류됩니다.
 
 ### Main method & valiable
 
@@ -67,21 +68,31 @@ Chatbot은 우선, 사용자로부터 받은 text의 상황과 의미에 대한 
   - 감정 정보가 부정이고, 주제 정보가 상담 시나리오 관련 주제이면 상담 대화로 분류
   - 감정 정보가 중립 및 긍정이고, 주제 정보가 일상 대화 관련 주제이면 일상 대화로 분류
 
-## 2. 대화 
+## 3. 대화 생성 및 대화 데이터 구성
+### Definition
+- 사용자에게 제공할 대화를 생성합니다.
+- 입력 텍스트에 대해 분석 및 예측한 정보를 하나로 묶어 해당 텍스트를 나타내는 하나의 자료로 만들어 냅니다.
 
-### 
-### 
-
-## 2. Topic_Classifier
-- 주제 분류 모델입니다.
+### Main method & valiable
+- GeneralDialogBertModel: 일상 대화 생성에 대해 사전 학습된 model instance
+- GC_predict : 입력 텍스트에 대한 챗봇의 답변 생성
+- make_datasets_for_prediction : BERT model input 형식에 맞게 텍스트를 인코딩
+- decoder_layer : 인코딩된 입력 텍스트의 attention과 답변 텍스트의 self-attention을 통해 답변 텍스트의 token들을 예측해 내는 layer
+- decoder : 여러 decoder_layer들을 모아 하나의 decoder로 통합
+- run : 입력 텍스트에 대해 분석 및 예측 데이터들을 얻고 대화 데이터로 만들어 서버에 반환
 
 ### Algorithm
-- BERT : 
+- 일상 대화 시퀸스
+  - 데이터 인코딩
+    - 문장을 subword 단위로 tokenizing 한 후, 정수 인코딩을 진행
+    - token들의 길이 만큼의 position embedding
+    - BERT 입력 개수에 대해 segment embedding
+    - 세 인코딩 데이터를 하나의 tensor로 구성
+  - fine-tuning 및 대화 생성
+    - TFBertModel layer와 context_vec layer를 쌓아 Bert의 출력을 decoder 입력 형태로 변환
+    - Bert 출력단에 transformer decoder를 쌓아올림
+    - decoder에 Bert의 인코딩된 입력과, Bert의 출력을 입력하여 attention mechanism 및 FFNN 을 통해 답변 token들을 차례로 도출
+- 대화 데이터 구성
+  - run method에서 모든 대화 정보 및 타입, 일상 대화 답변에 대한 method 수행
+  - OrderedDict 자료형에 데이터들을 저장하여 서버에 반환
 
-### 
-### 
-
-# Ⅱ. 
-## 1. PostMan document
-- 아래 POSTMAN document에 실시간으로 정리하고 있습니다. 
-[PUE RESTAPI Document](https://documenter.getpostman.com/view/19121926/VUxSrQjX)
